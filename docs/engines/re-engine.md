@@ -779,6 +779,27 @@ Also from the same section: **a hand-built mesh must name the same materials, in
 the engine takes none and draws its dark checker pattern; and a material's first load takes seconds, so load every
 material a script may swap to once play has started `[verified-live 2026-11-25, Village, n=1 each]`.
 
+### REFramework callbacks now run inside the engine's managed frame (nightly 01470, 2026-12-11)
+
+From `visceral-re8-vr`'s research lane `[reported 2026-12-12]`. The game's script runtime frees short-lived objects in
+batches at the end of a "managed frame"; REFramework's callbacks (Lua `re.on_frame`, plugin application-entry
+callbacks, GUI drawing, `on_message`, a plugin's own threads) ran outside one, so heavy per-frame calls into the game
+could free an object while the same thread still allocated from its page: a use-after-free crash in the engine's own
+clean-up. Issue #1910 (RE4), fixed by PR #1912 (merged 2026-12-11, nightly 01470) for every supported game; plugin
+API 1.17 adds `begin_managed_frame` / `end_managed_frame` for a plugin's own thread. Any mod that calls into the game
+every frame from a callback, or from its own thread (a pipe or socket bridge), wants 01470 or later; test a nightly
+swap on a copy first (a third-party Village helper reported a recent nightly broke its DLL + Lua bridge).
+<https://github.com/praydog/REFramework/pull/1912>
+
+### Hands against the world: sweep a ball or a capsule, not a ray (2026-12-12)
+
+From `visceral-re8-vr`'s research lane. `via.physics.System` offers `castSphere`, `castCapsule` and `closestSphere`
+besides `castRay` (godlock2000-eng's public notes on RE2's type database) `[reported 2026-12-12]`. A ray has no
+thickness: a hand slips past edges and stops early on rough surfaces (Tefa on our ray wall: "very finicky"). Sweeping a
+hand-sized ball from last frame's hand to this frame's gives a stop point that already allows for the hand's size; a
+capsule fits a forearm; `closestSphere` pushes a hand back out after a teleport. Check each game's own type database
+for the same names before relying on them.
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Capcom RE Engine" row.

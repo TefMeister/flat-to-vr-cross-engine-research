@@ -3052,3 +3052,29 @@ The five deltas the main sweep left unread, read now (`git log --since=2026-09-2
   copied up). Other watch-list sources not re-checked this sweep.
 - **Inboxes dropped into:** none.
 
+
+### 2026-12-12 (twenty-sixth sweep, Build PC, asked for by Tefa after a `/gr`) — physical melee, repeating draws instead of scenes, the render graph's lists, REFramework's managed frame
+
+- **Inbox:** empty, nothing to drain.
+- **Delta since 2026-11-28:** today's `/gr` topics in silent-hill-2-remake-vr, hard-reset-vr, condemned-2-vr,
+  the-darkness-vr, visceral-re8-vr, prototype-vr, mad-max-vr, it-never-gets-old-vr and ashes-2063-weapons (all read);
+  dossier edits in silent-hill-2-remake-vr, the-darkness-vr, visceral-re8-vr and mad-max-vr (game-specific, not copied
+  up); the-darkness-vr's four reader notes (snake steering, reload and ammo, give-all templates, pickup refusal;
+  game-specific); research stamps and watch drops in 17 paused projects. **Still not read** (carried from 11-21): the
+  visceral-re4-vr dossier and static-reading delta, RE2/RE3/RE8 hands, walls and doors notes, it-never-gets-old-vr's
+  water and sky notes.
+- **Generalised up:** physical melee on the game's own hit path, gated by tip speed and latched per target
+  (`condemned-2-vr`, from linkazoid91's condemned-vr) and repeating each draw instead of the whole scene, with the DXVK
+  3.2.1 note (`hard-reset-vr`), both to `techniques/README.md`, with a first-stereo-build checklist (`prototype-vr`);
+  the render graph's parallel lists and their knobs, and UEVR's gamma-slot fix and joeyhodge's eye-staleness guard
+  (`silent-hill-2-remake-vr`) to `engines/unreal-4-5-uevr.md`; REFramework's managed-frame fix and the sphere and
+  capsule sweeps (`visceral-re8-vr`) to `engines/re-engine.md`; ReXGlue v0.12-v0.14 and the busy-waiting application
+  thread (`the-darkness-vr`, `condemned-2-vr`) to `engines/rexglue-static-recomp.md`; theHunter VR's full view and Mad
+  Max's camera data file (`mad-max-vr`) to `engines/avalanche.md`. Not copied up: FNV tree sway (game family only,
+  no Gamebryo page yet), FNVVR Reborn, Doom VR 1.3.x.
+- **Web:** through today's `/gr` helpers: REFramework (nightly 01470, 2026-12-11), UEVR and UEVR-nightly unchanged
+  (01143), joeyhodge's UEVR fork (release 2026-12-11), PureDark's AFW unchanged, DXVK 3.2.1, ReXGlue SDK v0.14.0,
+  wiz3D (moved to Stereopticon-Org), and the watched VR mods (Borderlands, Portal, Doom 2016, Prey, Far Cry 2 moved;
+  Far Cry 3 Blood Dragon's maker found: DrGonzaga's Blood Dragon VR). Checked here: OpenXR-Simulator (11-08), VRto3D
+  (11-17), uevr-mcp, re-engine-mcp and the VR Modding Playbook (11-16): nothing new since the last sweep.
+- **Inboxes dropped into:** none.

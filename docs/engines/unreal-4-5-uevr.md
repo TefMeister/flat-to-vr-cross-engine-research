@@ -142,6 +142,39 @@ your framework down".
 UEVR-MCP (elliotttate) reads the engine's reflection live: objects, fields, calls, hooks and a simulated
 pad. See [techniques](../techniques/README.md) → "Ask the running engine itself".
 
+### Using more processor cores for the render thread's lists: why it can lose, and the knobs (2026-12-12 sweep)
+
+From `silent-hill-2-remake-vr` (dossier §6 and its 12-10/12-11 notes) and Epic's own forum `[reported 2026-12-12]`:
+
+- In the 5.1-to-5.4 era the render graph asked for its command lists to be translated on the one RHI thread: a 2023
+  forum post found `bParallelTranslate` always false in `FRDGBuilder::SetupParallelExecute`, the same thing our
+  Silent Hill 2 reader found in the shipped game.
+- Turning parallel translation on can cost time: Epic staff (2025, UE 5.5) explained that the thread that submits to
+  the card then does much more work, and many small command lists also cost on the card; the cure was fewer, larger
+  jobs (`r.RHICmd.ParallelTranslate.MaxCommandsPerTranslate` 2048, a 5.5+ setting).
+- In 5.4-era code the render graph groups passes into one worker list by `r.RDG.ParallelExecute.PassMin` (default 1)
+  and `.PassMax` (default 32). Raising them is a cheap way to try "fewer, bigger lists" before writing any code.
+- Measure lists and submits per frame (count `ExecuteCommandLists`) before and after, as Epic suggests.
+
+On Silent Hill 2 our worker-thread switch paid indoors and lost outdoors, which matches this pattern `[hypothesis]`.
+Sources: <https://forums.unrealengine.com/t/why-paralleltranslate-made-our-game-slower/2653204>,
+<https://forums.unrealengine.com/t/why-parallel-translation-of-rhi-command-is-implemented-but-not-come-into-effect-on-all-platforms/1204370>.
+
+### UEVR: a gamma hook that could land in the wrong slot, and an eye-staleness guard (2026-12-12 sweep)
+
+From `silent-hill-2-remake-vr`'s research lane `[reported 2026-12-12]`:
+
+- **UEVR PR #433** (Remleo, merged 2026-08-30, in nightly 01143): the search for the render target's gamma slot could
+  read "not found" as "found", so UEVR wrote its gamma function into a wrong slot of the render target's function
+  table, silently. The log shows a failed search on the line before "Hooked FRenderTarget!". It names Silent Hill 2,
+  The Outer Worlds 2 and Gylt; with the fix "the second eye matches the first". Forks based before 2026-08-30
+  (PureDark's AFW among them) do not have it: check the log of any UEVR build for that pattern.
+- **joeyhodge's fork**, release of 2026-12-11: an opt-in "Guard Native Fix Stereo Submit" setting (D3D12, Native
+  Stereo Fix on): when the right eye's frame is stale, it skips handing the scene to the headset for that frame
+  instead of showing two game moments; the menu counts the frames withheld.
+
+Sources: <https://github.com/praydog/UEVR/pull/433>, <https://github.com/joeyhodge/UEVR/commit/4c6a656>.
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Unreal Engine 4.8 – 5.x" row.

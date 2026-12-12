@@ -7702,6 +7702,64 @@ comment]`. The symptom to recognise: a hang with no CPU in use that comes and go
 loading and hooks are going in. Before suspecting your own code, check the framework's date: REFramework before
 nightly 01441 (2026-11-17) has this hole. <https://github.com/cursey/kananlib/commit/114de171>
 
+## Physical melee: keep the game's own hit machinery, gate it on swing speed, latch per target (2026-12-12 sweep)
+
+Added 2026-12-12 (from linkazoid91's public *condemned-vr*, read through `condemned-2-vr`'s research lane). The
+best-documented public design for real melee swings in a flat-to-VR conversion keeps the game's own impact and damage
+path and changes only what drives it `[reported 2026-12-12]`:
+
+- **Keep the game's melee collision body alive all the time** and drive its shape (a capsule per weapon: base, tip,
+  radius) from the controller, instead of only during the attack animation's window. If the game only creates that
+  body on its first attack, create it once on equip with one short pulse of the game's own attack command, with the
+  hit itself blocked during that pulse.
+- **Accept a contact only above a tip speed.** Measured on the weapon tip every sample; for a pipe the live-tuned
+  line was about 7.25 m/s, and in one run every rejected contact was below it and every accepted one above it.
+- **Once per target per swing.** Re-arming by distance travelled fails (a fast tip moves a metre in one
+  follow-through, so the same enemy is hit two or three times). What worked: a target stays latched until the tip
+  has stayed slow (below about 2 m/s) for a few samples in a row; one bad tracking sample must not clear the latches;
+  latch per enemy, not per body part (one enemy reports contacts on several parts).
+- **The AI only reacts to the game's own attack.** Enemies did not dodge or block a purely physical swing; the fix
+  in progress is to send the game's attack command when the swing crosses the speed line, so the AI "sees" it.
+- **Fail closed:** stale tracking, an unknown weapon or a lost game object switches the physical path off.
+- Weapon differences as data (one profile per weapon: grip, capsule, mass, hit speed), tuned in the headset with the
+  collider drawn.
+
+The same idea, coarser, in TheFreeMike's F.E.A.R. VR 1.8.5: brushing an enemy no longer counts, only a deliberate
+strike `[reported]`. Sources: <https://github.com/linkazoid91/condemned-vr> (MIT; its `docs/CONDEMNED-M5.md`).
+
+## Two eyes from one game: repeat the scene, or repeat each draw (2026-12-12 sweep)
+
+Added 2026-12-12 (from `hard-reset-vr`'s research lane; the per-eye checklist above is the companion). When the
+processor is the wall, it matters *what* is done twice `[reported 2026-12-12]`:
+
+- **The game draws the whole scene once per eye** (3D Vision *Direct Mode*, and most "render twice" mods): visibility,
+  sorting, constants and every call all run twice.
+- **The game draws once, and each draw call is issued twice** (3D Vision *Automatic*, Unity's old double-wide single
+  pass): the scene work is shared, only the call is paid per eye; Unity's manual says culling and shadow work are
+  shared between the eyes.
+- **One call for both eyes** (instanced stereo) needs array render targets and per-instance target selection; no D3D9
+  example was found `[negative, one search]`.
+
+So for an old, draw-bound game the first question is how a draw's cost splits between the game's own work and the
+runtime/driver: time the forwarded calls against the frame. If the game's share is large, switching its own stereo
+off and repeating each scene draw for the second eye in the wrapper (with that eye's camera constants set first)
+saves the game's half; the hard part is choosing which draws must NOT be repeated (shadow maps, screen effects, the
+HUD, the eye copy). A cheaper first cut: if shadow-map passes are drawn for both eyes, let the second eye reuse the
+first eye's shadow maps.
+
+**DXVK note (2026-12-12):** DXVK 3.2.1 (2026-12-08) turns descriptor heaps off by itself on RTX 50 cards (a driver
+fault caused GPU hangs) and fixes a shader-compiler lock-up; its 3.2 notes warn that heaps off costs processor-bound
+performance on AMD. Before comparing 3.2 and 3.2.1 numbers, check DXVK's log for whether heaps were on;
+`dxvk.enableDescriptorHeap` sets it by hand. <https://github.com/doitsujin/dxvk/releases>
+
+## What breaks first when an old game goes stereo through a driver (2026-12-12 sweep)
+
+Added 2026-12-12 (from `prototype-vr`'s research lane, the 3D Vision community's notes on that game). A quick list to
+check at the first stereo build of any older game: 2D markers over the world (objective arrows, name tags) sit at
+screen depth; the HUD and the map need their own placement; special vision modes drawn as screen-space overlays
+(thermal, infection, "detective" views) lose depth; foliage drawn by one shared shader can break as a group. The same
+notes reported no trouble with shadows or water in that game `[reported]`, so those are worth testing, not assuming.
+
 ## Sources
 
 - **Hard Reset VR** (this account) — the moved scissor rectangle for panel HUDs, input without focus and the latched-post trap, the per-frame pose source for jitter checks, and world-space skinned view models with shader-role gating (2026-10-17); generalised out of [`hard-reset-vr/engine-research/`](https://github.com/TefMeister/hard-reset-vr/tree/main/engine-research)

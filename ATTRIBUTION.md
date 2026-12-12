@@ -1079,3 +1079,13 @@ the shot origin and direction (`ashes-2063-weapons`), and the DLSS kit (`viscera
 objects, the material order a hand-built mesh needs, placing a body from the neck, and the put-down Quest controller
 that reports 0 0 0 (all `visceral-re8-vr`, its dossier §9 and §11), with Tefa's tuning in the headset.
 
+**2026-12-12 sweep:** **linkazoid91** (*condemned-vr*, physical melee design, MIT,
+<https://github.com/linkazoid91/condemned-vr>) and **TheFreeMike** (F.E.A.R. VR 1.8.5); **NVIDIA** (3D Vision
+Automatic, archived GameWorks page) and **Unity** (single-pass double-wide stereo manual); **Philip Rebohle and the
+DXVK contributors** (DXVK 3.2.1, <https://github.com/doitsujin/dxvk>); the **3D Vision / HeliX community** (Prototype's
+stereo notes); **ssentinel96**, **Lance Chaney** and **Luke Thatcher** (Epic Developer Community forum, render graph
+and parallel translation) and **indxzero** (UE 5.4.4 settings wiki); **Remleo** (UEVR PR #433), **praydog** (UEVR,
+REFramework PR #1912, nightly 01470) and **joeyhodge** (UEVR fork); **godlock2000-eng** (RE Engine physics method
+notes); the **ReXGlue SDK** maintainers and **portingpete** (*The Darkness Recomp*, PRs #191-#194); the **theHunter VR**
+author and the Mad Max camera-tweaks mod's author. Our own projects these came through: `condemned-2-vr`,
+`hard-reset-vr`, `prototype-vr`, `silent-hill-2-remake-vr`, `visceral-re8-vr`, `the-darkness-vr`, `mad-max-vr`.

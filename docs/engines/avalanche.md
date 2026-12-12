@@ -142,6 +142,14 @@ design and a flicker post-mortem. ⚠️ Mad Max diverged from the Just Cause 3 
 treat it as a map of which subsystems needed work, never as offsets `[hypothesis]`. Mad Max leads are in
 `mad-max-vr/external-research/topics/2026-09-23-thehunter-vr-native-stereo-on-a-sibling-avalanche-engine.md`.
 
+### 2026-12-12: a "full view" switch in theHunter VR, and Mad Max's cameras are one data file
+
+From `mad-max-vr`'s research lane `[reported 2026-12-12]`: theHunter VR 1.4.0/1.4.1 (2026-09-28) added an experimental
+"full view" switch that renders a picture as wide as the headset's view; its flicker write-up's "one object, two routes"
+rule is already in the technique library. On Mad Max, the public camera-tweaks mod is a single camera data file
+(`global_cameras.blo`) dropped into the game's override folder, so camera positions, including a seated car view,
+can be read and changed as data before any code is written.
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Bespoke / older custom engines" row.

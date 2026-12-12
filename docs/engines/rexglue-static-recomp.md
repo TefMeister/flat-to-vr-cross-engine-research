@@ -188,6 +188,24 @@ the code read online by our `/gr` lane.
   b024]`. The code generator's `skip_msr` manifest key (present since v0.10.0) removes it at generation time instead
   `[inferred-static 2026-11-11]`. Upstream keeps the lock by default, so whether a game is safe without it is a per-game check `[hypothesis]`.
 
+### 2026-12-12: the SDK to v0.14.0, and a game thread that spins on an empty queue
+
+From `the-darkness-vr` and `condemned-2-vr`'s research lanes `[reported 2026-12-12]`:
+
+- **ReXGlue SDK v0.12.0 to v0.14.0** (2026-11-28 to 12-09): picture fixes worth ruling out before blaming VR for odd
+  visuals (unclipped draws' extent estimated on the CPU so a clear cannot wipe another target, back-face stencil
+  references, MIN/MAX blend factors, gamma on copies into gamma targets), timed waits that back off between polls,
+  `hid.background_input` (the old background-input names retired), and Clang 22 required on Windows. Nothing about
+  VR. Quit-crash issue #525 was closed on 2026-12-05 without naming its fix.
+- **A busy-waiting application thread.** portingpete's *The Darkness Recomp* found the game's application thread
+  running an empty queue pump about 87 million times in 30 s (nearly a whole core); waiting on a "something was
+  published" signal plus a short high-resolution timer after an empty pump took it to about a fifth of a core at the
+  same frame rate (the timer was needed: without it, slow CPUs saw long frame gaps). Their runtime is not ours, so
+  this is a shape, not a drop-in. Our own dossier's "40,000 clock reads a frame" may be the same loop `[hypothesis]`.
+  A VR build that must feed two eyes has use for that core.
+
+Sources: <https://github.com/rexglue/rexglue-sdk/releases>, portingpete's pull requests #191-#194.
+
 ## See also
 
 - [engines index](../engines-index.md) — the ReXGlue row.
