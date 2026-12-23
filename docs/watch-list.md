@@ -3078,3 +3078,23 @@ The five deltas the main sweep left unread, read now (`git log --since=2026-09-2
   Far Cry 3 Blood Dragon's maker found: DrGonzaga's Blood Dragon VR). Checked here: OpenXR-Simulator (11-08), VRto3D
   (11-17), uevr-mcp, re-engine-mcp and the VR Modding Playbook (11-16): nothing new since the last sweep.
 - **Inboxes dropped into:** none.
+
+### 2026-12-23 (twenty-seventh sweep, Build PC, asked for by Tefa with a `/gr`): six VR mods by others found, unwiped pictures in one eye, a pose that ages while the game waits, a Gamebryo page
+
+- **Inbox:** two `/gr` drops of the same day (UE3 through DXVK; lessons from December's releases), both folded in and deleted.
+- **Delta since 2026-12-12:** dossier edits read in full in hard-reset-vr, silent-hill-2-remake-vr (§30 to §38), the-darkness-vr and visceral-re8-vr; it-never-gets-old-vr's
+  2026-12-22 readers (the hit path and JIP's switch) and its December notes in part; condemned-2-vr's and prototype-vr's 2026-12-17 readers (openings only; game-specific); today's `/gr` topics and stamps
+  in 38 projects.
+- **The carried list is shorter:** now read: visceral-re4-vr's dossier (a **private** project, so nothing from it is copied up), the RE2/RE3 hands, walls and doors notes with Village's wall reader, and
+  it-never-gets-old-vr's water and sky notes. **Still not read:** visceral-re4-vr's static readings one by one, condemned-2-vr's seven readers of 2026-12-17 in full, silent-hill-2-remake-vr's
+  weapon and Enhanced VR Presence readers of 2026-12-22, visceral-re8-vr's twenty-odd readers of 2026-12-22, enhanced-vr-presence's GAMES-LOG from the top. Start there.
+- **Generalised up:** to `engines/unreal-4-5-uevr.md`: unwiped Lumen reflection pictures, a new weapon made while the game runs, the 2D-mode hitch and the late cutscene flag (`silent-hill-2-remake-vr`);
+  to `engines/re-engine.md`: the expired layer description, hands, guns and doors against the world, the material switch that removes a piece (`visceral-re8-vr`, `-re2-vr`, `-re3-vr`); to
+  `engines/rexglue-static-recomp.md`: v0.15.0 and the 2x MSAA line (`the-darkness-vr`); to `engines/unreal-1-3.md`: DXVK as the road to OpenXR (`enslaved-vr`); to `techniques/README.md`: the ageing head
+  pose and the checker that can be wrong, one grip one owner, putting a hand on a gun part, December's small lessons. **New page:** `engines/gamebryo-fallout.md` (`it-never-gets-old-vr`).
+- **Web (through today's `/gr`, 247 cited repositories checked, 64 had moved):** VR mods new to us: Hard Reset Redux (Dimobox), Enslaved (univrsal), Burnout Paradise (MonsterDeadWood), Death Stranding
+  (scubasteve2365), a second New Vegas one (MCassador), and names for the Mankind Divided and Bulletstorm ones. Moved: REFramework (nightly 01481), ReXGlue SDK (v0.15.0), joeyhodge's UEVR fork (three
+  releases, nothing general), Far Cry 2 VR 1.2.5, Metro Exodus VR 0.9.4, Blood Dragon VR 0.75.1, BetterVR 1.0.3, Quake VR 1.2.0 beta 14, UZDoom 5.0.4, safetyhook 0.8.0, Ultimate ASI Loader 10.1.4, dxwrapper
+  1.10.8800.25, dgVoodoo2 2.87.8. Unchanged: UEVR and its nightly, PureDark's AFW, DXVK (3.2.1), `pd-upscaler`. **No longer reachable:** vaas993/thehuntercotw-vr, itsbrank/ue3sdkgenerator,
+  kozgit/doom-3-bfg-vr, presidentkoopa/rs_modelswapper, furqanagwan/recomp-framework, openvr-advanced-settings/vireio-perception (links to them in our pages are records only).
+- **Inboxes dropped into:** none by this sweep (today's per-game drops were `/gr`'s).

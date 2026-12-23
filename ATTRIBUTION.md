@@ -1089,3 +1089,11 @@ REFramework PR #1912, nightly 01470) and **joeyhodge** (UEVR fork); **godlock200
 notes); the **ReXGlue SDK** maintainers and **portingpete** (*The Darkness Recomp*, PRs #191-#194); the **theHunter VR**
 author and the Mad Max camera-tweaks mod's author. Our own projects these came through: `condemned-2-vr`,
 `hard-reset-vr`, `prototype-vr`, `silent-hill-2-remake-vr`, `visceral-re8-vr`, `the-darkness-vr`, `mad-max-vr`.
+
+**2026-12-23 sweep:** **univrsal** (*ue3-vr*, Enslaved and Remember Me, zlib, <https://github.com/univrsal/ue3-vr>); **Dimobox** (*Dimobox HR Recompilated*, Hard Reset Redux VR,
+<https://github.com/Dimobox-official/Dimobox-HR-recompilated>); **scubasteve2365** (*DeathStrandingVR*, MIT); **BerZerker96** (*DXMDVR*, <https://github.com/BerZerker96/DeusEx-MankindDivided-VR>);
+**CR4zyHoBb1T52P1Ck** (*Bulletstorm VR* for the Full Clip Edition, MIT); **MonsterDeadWood** (*BUrnOutPvr*); **MCassador** (*FalloutNewVegas-VR*, GPL-3.0,
+<https://github.com/MCassador/FalloutNewVegas-VR>); **df4l** (*FNVVR Reborn* v1.2.3); **DrGonzaga** (*Blood Dragon VR* v0.75.1); **RippeR37** (*Metro Exodus VR* v0.9.4); **Crementif** and contributors
+(*BotW BetterVR* 1.0.3); **Vittorio Romeo** and contributors (*Quake VR* 1.2.0 betas); **presidentkoopa** (*Forge2*, MIT, <https://github.com/presidentkoopa/Forge2>); **momusdigital** and contributors
+(*fnv_decomp*, CC0); **jazzisparis** (*JIP LN NVSE*, public source); **armax9** (REFramework PR #1898) and **praydog**; the **ReXGlue SDK** maintainers (v0.15.0, PRs #788 to #799). Our own first-party
+generalisations came through `silent-hill-2-remake-vr`, `hard-reset-vr`, `visceral-re8-vr`, `visceral-re2-vr`, `visceral-re3-vr`, `the-darkness-vr`, `enslaved-vr` and `it-never-gets-old-vr`.

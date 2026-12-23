@@ -38,6 +38,12 @@ licensing layer was left untouched throughout.
 
 Source: [`burnout-paradise-vr`](https://github.com/TefMeister/burnout-paradise-vr), `modding-notes/2026-09-17-first-live-look.md`.
 
+### Someone else's VR mod exists (2026-12-23 sweep)
+
+MonsterDeadWood's **BUrnOutPvr** for the Remaster (pre-release P81, 2026-12-22): head-tracked stereo, driving with VR controllers, a cockpit with glass
+and mirrors, boost effects drawn per eye. Its status page says the checks were made with a simulated headset; judging it in a real one is open
+`[reported 2026-12-23]`. <https://github.com/Monsterdeadwood/BUrnOutPvr>
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Bespoke / older custom engines" row.

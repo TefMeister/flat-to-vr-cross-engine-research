@@ -863,6 +863,24 @@ whose board now faces the question of whether to continue given that this mod ex
 From `enslaved-vr` (dossier §9h, `modding-notes/2026-10-04-pd-the-camera-is-decided-in-one-loop-and-the-yaw-test-is-built.md`)
 and its `/gr` topic on BL1GOTYVR (2026-10-04).
 
+### UE3 on Direct3D 9 reaches OpenXR through DXVK, with no Ex device and no memory rewrite (2026-12-23 sweep)
+
+From `enslaved-vr`'s research lane; univrsal's **ue3-vr** (zlib licence; Remember Me and, since v0.4.0 of 2026-12-05, Enslaved)
+<https://github.com/univrsal/ue3-vr> `[reported 2026-12-23]`:
+
+- The shared-picture road needs a Direct3D 9**Ex** device, which refuses MANAGED memory, which UE3 games may ask for. ue3-vr keeps the game on plain
+  Direct3D 9, puts **DXVK** under it, and hands DXVK's Vulkan images to OpenXR's Vulkan binding. None of those walls is met.
+- Two views in one frame's family (the road recommended above), **each with its own view state**, so effects with a memory do not mix the eyes.
+- **Two faults to expect when the eyes share one wide picture**, both right eye only: a constant that turns pixel position into screen space
+  carries the size of an eye but not its **offset** (depth-faded fog and light break into horizontal bands); a per-view copy of the scene colour copies the
+  wrong region (cut smoke, hard fog edges). Shadows shifted opposite ways in the two eyes under lopsided fields of view were still open there.
+- **Capturing it:** RenderDoc crashed with the OpenXR side running; drawing both eyes flat with the headset's real lopsided field of view typed in gave the
+  same faults without a headset.
+
+Siblings: `enslaved-vr` (this very game), `alice-madness-returns-vr` (UE3, D3D9, 32-bit) `[hypothesis]`. Also new in the family: a public VR mod for
+Bulletstorm: Full Clip Edition by CR4zyHoBb1T52P1Ck (MIT, beta r221) with hand reloads on all seven campaign guns
+<https://github.com/CR4zyHoBb1T52P1Ck/BULLETSTORM_VR_DKMOD_RELEASES>.
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Unreal Engine 2 / 3" row.

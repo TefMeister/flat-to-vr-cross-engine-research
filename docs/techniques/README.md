@@ -7760,6 +7760,57 @@ screen depth; the HUD and the map need their own placement; special vision modes
 (thermal, infection, "detective" views) lose depth; foliage drawn by one shared shader can break as a group. The same
 notes reported no trouble with shadows or water in that game `[reported]`, so those are worth testing, not assuming.
 
+## The head pose ages while the game waits: find the last place the camera is copied out (2026-12-23 sweep)
+
+From [`hard-reset-vr`](https://github.com/TefMeister/hard-reset-vr) `modding-notes/2026-12-23-pd-the-head-pose-and-the-picture-both-came-late.md`. In a game with a drawing thread, the game thread
+builds the camera, **then waits** for the previous picture, then hands the frame over. A pose written where the camera is built is as old as that whole
+wait. The better place is where the drawing thread copies the frame's camera out, just before it draws: rebuild the camera there from the newest
+pose, **for both eyes at once**, and send the same pose to the headset with the picture `[inferred-static 2026-12-23; built, not yet run]`. Refuse, and leave
+the frame as it was, when the view there is not the one you wrote or the head has turned past the culling margin.
+
+**The return trip has the same trap:** a readback that never waits and is only looked at once per Present hands every picture over a whole
+Present late, however early the card finished. Look for it between draws as well.
+
+**And a jitter checker can be wrong about this.** One that calls a picture late by comparing the last camera write with the last two pose reads gave
+anything from 0.00 to 1.00 "late" on made-up logs with **no** lag, when the pose read and the picture-out line came from one thread and the camera from
+another `[verified-numerically 2026-12-23]`. Feed the checker a log you know is clean before opening a job on its word. Log the pose's **age** instead.
+
+## One grip, one owner: when two grab zones overlap, both sides must ask the same question (2026-12-23 sweep)
+
+Seen in two games. In `silent-hill-2-remake-vr` a lever's zone (reach 16 cm) and the fore-end were 13.5 cm apart, so one grip took both; in
+`visceral-re8-vr` two zones for the same part gave a random hold on each grab. The rule both ended on (in Silent Hill 2 built, not yet worn): **the nearer part wins, and every feature that listens for the grip
+asks the same function**, never its own distance check. Where two zones serve one part, switch one off `[verified-numerically 2026-12-23; reported
+2026-12-20]`. The public Hard Reset Redux mod by Dimobox adds a useful second rule: a new grab is needed for each new item, so a held grip never pulls a second
+magazine `[reported 2026-12-23]`.
+
+## Putting a hand on a gun part: what a dozen tries taught (2026-12-23 sweep)
+
+From `visceral-re8-vr` `modding-notes/HAND-HOLD-PLAYBOOK.md` (one gun finished, measured on the simulator, then watched by Tefa):
+
+- **Photos of real people doing that move first**, then numbers: write where the palm, each knuckle and the thumb go in the **gun's** own frame, leaving 8 to
+  10 mm between a finger bone's line and the metal for the finger's thickness.
+- **Decide the thumb before placing the hand.** Its reach is set by the hold; on a pistol the obvious spot along the left side is where the other thumb is.
+- **Tighten the grip by the knuckles, a little** (6 to 12 degrees over the first third of the pull). A big close clips on a fast pull, because the hand trails the part by a
+  frame or two while the finger pose does not.
+- **Check against the other hand too.** "0 mm from the gun" was true while the thumb was 12.5 mm inside the other thumb.
+
+**Fingers that find the gun by themselves** `[reported 2026-12-23]`: Quake VR, presidentkoopa's Forge2 (in Blender) and RippeR37's Metro Exodus VR v0.9.4 all make grip
+poses without hand work; the public descriptions of the first two close each finger joint by joint until it touches. A good **starting** pose for a person to finish.
+
+## Small lessons from other people's December releases (2026-12-23 sweep)
+
+All `[reported 2026-12-23]`, from the makers' own notes:
+
+- **Two eyes can exhaust a per-frame memory budget sized for one.** Death Stranding VR (scubasteve2365) v1.1 cured a crash that came only with two eyes by raising the game's
+  upload memory to 256 MB. <https://github.com/scubasteve2365/DeathStrandingVR>
+- **Two kinds of rebuilt second eye.** The same mod can draw one eye and make the other from **that eye's own last picture** plus depth (about 3 ms saved); Dimobox's Hard Reset
+  Redux VR makes it from the **other eye** plus depth, which is cheaper but blind to anything only that eye would see.
+- **A gesture timed in frames changes with the frame rate.** FNVVR Reborn (df4l) v1.2.3 re-timed its revolver flick by the clock, because it opened by itself at low
+  frame rates. <https://github.com/df4l/FNVVR>
+- **A second pad, real or pretend, can leave the rumble on or steal input** (DrGonzaga, Blood Dragon VR v0.75.1). <https://github.com/DrGonzaga/blood-dragon-vr>
+- **Sprites and fog that roll with the head** are cured by facing them to the player's position instead of the head's direction (Crementif and contributors, BetterVR
+  1.0.3 for Breath of the Wild). <https://github.com/Crementif/BotW-BetterVR>
+
 ## Sources
 
 - **Hard Reset VR** (this account) — the moved scissor rectangle for panel HUDs, input without focus and the latched-post trap, the per-frame pose source for jitter checks, and world-space skinned view models with shader-role gating (2026-10-17); generalised out of [`hard-reset-vr/engine-research/`](https://github.com/TefMeister/hard-reset-vr/tree/main/engine-research)

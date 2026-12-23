@@ -175,6 +175,43 @@ From `silent-hill-2-remake-vr`'s research lane `[reported 2026-12-12]`:
 
 Sources: <https://github.com/praydog/UEVR/pull/433>, <https://github.com/joeyhodge/UEVR/commit/4c6a656>.
 
+### One eye shows noise or a ghost: pictures the engine makes and never wipes (UE 5.1 Lumen reflections, 2026-12-19)
+
+From [`silent-hill-2-remake-vr`](https://github.com/TefMeister/silent-hill-2-remake-vr) dossier §32-34. With full Lumen reflections on, the right eye showed
+magenta and green noise with a faint zoomed second picture whenever the game was paused. Switching features off one by one only **moved** which
+leftovers showed, and that was the clue: nothing was drawing the mess, it was old memory.
+
+- The render graph makes its pictures without wiping them unless the pass asks. Lumen's resolve and smoothing steps write **tile by tile**,
+  only where a tile reflects; everywhere else the picture still holds whatever used that memory before. In one eye that may be harmless; with a
+  second view the leftover is another eye's or another size's picture.
+- **The cure:** wipe the four pictures as they are made (`Lumen.Reflections.ResolvedSpecularIndirect`, `ResolveVariance`, `TraceRadiance`,
+  `TraceHit`): the first two took the paused right eye from 77 to 4.6 of 255 (10 of 10 pauses over 2 starts), all four to 0.5, for about 0.08 ms a frame `[verified-live
+  2026-12-19, real headset lying still]`. The engine names every one of these pictures, so its creation call can be found from the name.
+- **The quick test on any UE5 game:** `r.Lumen.Reflections.BilateralFilter 0`. If the noise goes, this is the family; the setting itself is not the
+  cure, it only hands back a picture that happens to be wiped.
+
+### Adding a weapon or an object the game does not have, while it runs (UE 5.1, 2026-12-22/23)
+
+From `silent-hill-2-remake-vr` dossier §38, all from a C++ plugin through reflection, nothing packed or cooked:
+
+- **A second gun of an existing class** made with `GameplayStatics.BeginDeferredActorSpawnFromClass` and `FinishSpawningActor` (owner set in
+  between) and written into the game's "equipped weapon" slot **is** the weapon in hand: the game's own fire shoots it, with its own rounds
+  `[verified-live 2026-12-22, n=1 session]`.
+- **Its shape from a plain file:** `ProceduralMeshComponent.CreateMeshSection` accepts lists that live in the plugin's own memory for the length of
+  the call (pointer, count, count). Front faces run clockwise. Build the parts once and keep them: rebuilding at each draw cost 40 to 55 ms.
+- **A class not in memory yet:** `KismetSystemLibrary` `MakeSoftClassPath` -> `Conv_SoftClassPathToSoftClassRef` -> `LoadClassAsset_Blocking`.
+- **Keep, do not remake:** a gun put away can stay alive, hidden (`SetActorHiddenInGame`); a draw then costs 0.2 to 0.5 ms instead of 40 to 115.
+- ⚠️ A component's `IsVisible` says yes while its actor is hidden: never proof that something is drawn.
+- **A thing only the reflections see:** a mesh with `bRenderInMainPass` **and** `bRenderInDepthPass` off still shows in Lumen reflections (with the main
+  pass alone off, fog treats it as solid) `[measured 2026-12-19, n=1 spot]`.
+
+### Why every switch to the flat cutscene screen hitches (2026-12-19)
+
+UEVR's 2D mode sizes the eye pictures from the game **window**, VR mode from the headset, so each change makes every swapchain, the view targets and
+the DLSS feature again; no setting avoids it `[inferred-static 2026-12-19, AFW fc8de10]`. Ways out: a window whose shape makes both sizes equal, a
+backend build that keeps the eye size, or a cutscene screen of your own inside 3D mode. And **end a cutscene on the view, not on the game's flag**:
+in Silent Hill 2 the "in a cutscene" flag stayed up for about 25 s after the player had the camera back `[verified-live 2026-12-19, n=2]`.
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Unreal Engine 4.8 – 5.x" row.

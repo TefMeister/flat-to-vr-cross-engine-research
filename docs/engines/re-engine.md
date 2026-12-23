@@ -800,6 +800,35 @@ hand-sized ball from last frame's hand to this frame's gives a stop point that a
 capsule fits a forearm; `closestSphere` pushes a hand back out after a teleport. Check each game's own type database
 for the same names before relying on them.
 
+### REFramework handed OpenXR a layer description that had already expired; fixed in nightly 01476 (2026-12-23 sweep)
+
+From `visceral-re8-vr`'s research lane. The projection layer was declared inside the "should render" block, its address put in the list, and the
+list read by `xrEndFrame` after the block had ended. Fixed by armax9's PR #1898 (merged 2026-12-19, nightly **01476**). Every older nightly has it,
+and so does `pd-upscaler`, old and new `[measured 2026-12-23, read in the source at 22c713ce, 76298bd and today's branch]`. No in-game symptom has been
+tied to it. Any DLSS build made from `pd-upscaler` should carry the one-line move. It is a trap for any hand-written OpenXR layer: **everything
+`xrEndFrame` is pointed at must live until the call returns.** <https://github.com/praydog/REFramework/pull/1898>
+
+Also open upstream (#1920, tested by its author in RE4): removing **one** hook on an object's method drops every other hook on that object, so
+one script's clean-up can silence another's.
+
+### Hands, guns and doors against the world: three rules from three games (2026-11-16 to 11-19, read in the 2026-12-23 sweep)
+
+From `visceral-re2-vr`, `visceral-re3-vr` and `visceral-re8-vr`:
+
+- **Measure the wall layer, do not look it up.** Layer numbers differ per game, and RE2 has no named list. Cast 12 level rays from the head on each layer and
+  take the one with the most "Terrain" hits (layer 2 in RE2 and RE3; "Bullet", 12, in Village) `[measured 2026-11-18, simulator]`.
+- **A gun that meets a wall turns at the wrist, the hand stays put:** the smallest turn away from the wall that keeps the muzzle 3 cm off, eased
+  `[verified-live 2026-11-18, simulator, n=1 per game]`. Sliding the hand back instead takes the hand away from where the wearer's own hand is.
+- **Doors are not walls** (skip hits whose object or a parent is named door or gate), **and not physics either:** the leaf's body only follows
+  its animation, so a hand can start the game's own opening but cannot swing the leaf. Silent Hill 2's doors are the opposite: driven by a force the
+  game understands, so a hand can push them.
+
+### Made objects: switching one material off removes the whole piece (2026-12-22)
+
+On a piece made at run time, `via.render.Mesh.setMaterialsEnable(i, false)` stopped the whole piece drawing, and switching it on again did not bring
+it back `[disproved as a way to show one material, 2026-12-22, Village, n=8]`. Any model in the game's files draws with its own material when both are
+asked for by path first and the model goes on 2 s later `[verified-live 2026-12-22, simulator, n=4 models]`.
+
 ## See also
 
 - [engines index](../engines-index.md) — the "Capcom RE Engine" row.

@@ -206,6 +206,21 @@ From `the-darkness-vr` and `condemned-2-vr`'s research lanes `[reported 2026-12-
 
 Sources: <https://github.com/rexglue/rexglue-sdk/releases>, portingpete's pull requests #191-#194.
 
+### 2026-12-23: v0.15.0, the console-accuracy work, and a log line that blames the card for our own setting
+
+From `the-darkness-vr`'s research lane:
+
+- **v0.15.0 (2026-12-13)** `[reported 2026-12-23]`: less processor work per draw, a per-frame counters file (`perf.counters_csv`, `perf.gpu_timing`,
+  `perf.exit_after_seconds`); breaking: a new module system, and a game file with another fingerprint is refused.
+- **Merged 2026-12-18, not in a stable release yet:** fifteen linked changes making textures, vertices, resolves and sample positions follow the console,
+  and bringing Direct3D 12 up to the Vulkan side. Its author tested on a MacBook and says parts of the Direct3D 12 code were only type-checked: let
+  it settle before a rebase.
+- **"2x MSAA is not supported, emulated via ... 4x MSAA" may be your own doing.** The line also appears when `native_2x_msaa` is false, and then the card was
+  never asked. It is on by default; our port's settings file had it off `[measured 2026-12-23, SDK source at v0.10.0 and today]`. It only counts on
+  the `rtv` path, and only if the game's edge smoothing is still being drawn.
+
+Sources: <https://github.com/rexglue/rexglue-sdk/releases>, pull requests #788, #791, #792, #796 to #799.
+
 ## See also
 
 - [engines index](../engines-index.md) — the ReXGlue row.
